@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatizacija ponavljajućih procesa — Dorit</title>
+  <meta name="description" content="Procesi koji se izvršavaju sami — točno, na vrijeme, bez grešaka. Vaš tim oslobođen rutine za rad koji stvarno donosi vrijednost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('animate');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#top" class="logo">Dorit</a>
+      <nav class="site-nav">
+        <a href="../index.html#usluge">Usluge</a>
+        <a href="../index.html#pristup">Pristup</a>
+        <a href="../index.html#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container container-narrow">
+        <a href="../index.html#usluge" class="back-link fade-up">&larr; Sve usluge</a>
+        <span class="section-eyebrow fade-up" style="color: #C29A4F;">Usluga</span>
+        <h1 class="fade-up">Automatizacija ponavljajućih procesa</h1>
+        <p class="hero-lead fade-up">Rutinski procesi koji se odvijaju sami — točno, na vrijeme, bez ručnog rada i bez ljudskih grešaka.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Problem koji rješavamo</h2>
+        <p class="fade-up">Vaš tim dnevno gubi sate na ručne procese — kopiranje podataka, pripremu izvještaja, slanje obavijesti, ažuriranje statusa. To su rutinski koraci koji ne donose vrijednost, ali se moraju napraviti svaki dan. Vrijeme koje bi se moglo trošiti na nešto pametnije, troši se na "premještanje papira".</p>
+        <p class="fade-up">Ručni rad znači i greške — netko zaboravi, krivo unese, kopira pogrešni red. Posljedice se otkrivaju kasno, ispravak je još skuplji od greške. Ovisnost o jednoj osobi koja "zna kako se to radi" znači rizik kad ta osoba ode na godišnji.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Naš pristup</h2>
+        <p class="fade-up">Mapiramo koje procese ručno izvodite i identificiramo one koji se isplate automatizirati. Fokus je na onima koji se ponavljaju često, imaju jasna pravila i troše značajno vremena. Ne automatiziramo sve — samo ono gdje povratak ulaganja ima smisla.</p>
+        <p class="fade-up">Implementiramo automatizaciju — koraci se izvršavaju sami po rasporedu ili po događaju, s validacijom svakog koraka i logiranjem rezultata. Vaš tim dobiva obavijest ako nešto izađe iz norme ili ne radi kako treba.</p>
+        <p class="fade-up">Postupno gradimo — automatiziramo jedan proces, validiramo da radi pouzdano, pa krenemo na sljedeći. Bez "velikog praska" koji znači veliki rizik.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Što dobivate</h2>
+        <ul class="detail-list fade-up">
+          <li>Procese koji se odvijaju automatski, bez ljudske intervencije</li>
+          <li>Eliminaciju rutinskih grešaka uzrokovanih ručnim radom</li>
+          <li>Vrijeme tima oslobođeno za rad koji stvarno donosi vrijednost</li>
+          <li>Vidljivost — log što je napravljeno, kada i s kojim rezultatom</li>
+          <li>Alerts kad nešto izađe iz norme, prije nego što problem eskalira</li>
+          <li>Manju ovisnost o pojedinim ljudima — proces radi i kad netko ode na godišnji</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-cta-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Imate ovakav slučaj?</h2>
+        <p class="fade-up">Prvi razgovor je besplatan i bez obveze. Javite se i identificirajmo koji proces vaš tim najviše opterećuje — možda upravo onaj kojeg vrijedi automatizirati.</p>
+        <a href="../index.html#kontakt" class="btn btn-primary fade-up">Razgovarajmo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Dorit</span>
+      <span class="footer-copy">&copy; 2026 Dorit. Sva prava pridržana.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeItems = document.querySelectorAll('.fade-up');
+      fadeItems.forEach(function (item) {
+        var parent = item.parentElement;
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.classList.contains('fade-up');
+        });
+        var index = siblings.indexOf(item);
+        if (index > 0) item.style.transitionDelay = Math.min(index * 70, 350) + 'ms';
+      });
+
+      var ticking = false;
+      function reveal() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var threshold = window.innerHeight * 0.92;
+          var items = document.querySelectorAll('.fade-up');
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < threshold) el.classList.add('is-visible');
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', reveal, { passive: true });
+      window.addEventListener('resize', reveal, { passive: true });
+      window.addEventListener('load', reveal);
+      var safetyTicks = 0;
+      var safetyInterval = setInterval(function () {
+        reveal();
+        if (++safetyTicks > 20) clearInterval(safetyInterval);
+      }, 200);
+      reveal();
+    })();
+  </script>
+
+</body>
+</html>

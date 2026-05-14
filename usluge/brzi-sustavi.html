@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brži sustavi, niži troškovi — Dorit</title>
+  <meta name="description" content="Optimizacija postojećih sustava bez ulaganja u novi hardver — brži procesi, niži operativni troškovi, manje frustracije.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('animate');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#top" class="logo">Dorit</a>
+      <nav class="site-nav">
+        <a href="../index.html#usluge">Usluge</a>
+        <a href="../index.html#pristup">Pristup</a>
+        <a href="../index.html#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container container-narrow">
+        <a href="../index.html#usluge" class="back-link fade-up">&larr; Sve usluge</a>
+        <span class="section-eyebrow fade-up" style="color: #90A66B;">Usluga</span>
+        <h1 class="fade-up">Brži sustavi, niži troškovi</h1>
+        <p class="hero-lead fade-up">Više performansi iz postojeće infrastrukture — bez skupih novih ulaganja, samo pametnijim radom.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Problem koji rješavamo</h2>
+        <p class="fade-up">Aplikacije se vuku. Korisnici čekaju. Baza podataka usporava cijelo poslovanje. Već imate skupocjeni hardver, a brzina i dalje pada. Razmišljate o dodatnim ulaganjima, ali niste sigurni gdje je stvarni problem.</p>
+        <p class="fade-up">„Naručimo novi server" je čest reflex — često neefikasan, jer pravi problem nije hardver nego način korištenja. Više hardvera = veći trošak, ali isti spori procesi.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Naš pristup</h2>
+        <p class="fade-up">Analiziramo gdje vaši sustavi stvarno usporavaju. Profiliranje upita, monitor procesa, pregled arhitekture. Nije nagađanje — mjerimo i identificiramo konkretne točke usporenja, redom po utjecaju na ukupne performanse.</p>
+        <p class="fade-up">Optimiziramo na razini koja stvarno donosi rezultate: refaktoriranje sporih upita, indeksiranje, optimizacija struktura podataka, identifikacija „queryja-ubojica" koji troše većinu resursa. Često je jedan ili dva ključna upita uzrok 80% usporenja.</p>
+        <p class="fade-up">Implementiramo praćenje performansi za daljnje održavanje — vidite što teče brže, gdje su nova uska grla, kako se sustav ponaša pod opterećenjem.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Što dobivate</h2>
+        <ul class="detail-list fade-up">
+          <li>Brže procese — često 10× do 100× brže nego prije, ovisno o izvoru usporenja</li>
+          <li>Niže operativne troškove (manje hardvera, manje cloud bil)</li>
+          <li>Manje frustracije korisnika i veću produktivnost tima</li>
+          <li>Praćenje performansi za daljnje održavanje i otkrivanje novih problema rano</li>
+          <li>Dokumentaciju što je optimizirano i zašto — vaš tim može nastaviti samostalno</li>
+          <li>Često: izbjegnuto skupo ulaganje u dodatni hardver koji nije bio potreban</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-cta-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Imate ovakav slučaj?</h2>
+        <p class="fade-up">Prvi razgovor je besplatan i bez obveze. Pogledajmo zajedno gdje vaši sustavi stvarno usporavaju — često postoji rješenje koje ne uključuje nova ulaganja.</p>
+        <a href="../index.html#kontakt" class="btn btn-primary fade-up">Razgovarajmo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Dorit</span>
+      <span class="footer-copy">&copy; 2026 Dorit. Sva prava pridržana.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeItems = document.querySelectorAll('.fade-up');
+      fadeItems.forEach(function (item) {
+        var parent = item.parentElement;
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.classList.contains('fade-up');
+        });
+        var index = siblings.indexOf(item);
+        if (index > 0) item.style.transitionDelay = Math.min(index * 70, 350) + 'ms';
+      });
+
+      var ticking = false;
+      function reveal() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var threshold = window.innerHeight * 0.92;
+          var items = document.querySelectorAll('.fade-up');
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < threshold) el.classList.add('is-visible');
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', reveal, { passive: true });
+      window.addEventListener('resize', reveal, { passive: true });
+      window.addEventListener('load', reveal);
+      var safetyTicks = 0;
+      var safetyInterval = setInterval(function () {
+        reveal();
+        if (++safetyTicks > 20) clearInterval(safetyInterval);
+      }, 200);
+      reveal();
+    })();
+  </script>
+
+</body>
+</html>

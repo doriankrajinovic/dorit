@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izvještaji koji daju odgovor odmah — Dorit</title>
+  <meta name="description" content="Dashboard rješenja po mjeri vašeg tima — jasno, vizualno, u realnom vremenu, bez čekanja na ručno složene tablice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('animate');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#top" class="logo">Dorit</a>
+      <nav class="site-nav">
+        <a href="../index.html#usluge">Usluge</a>
+        <a href="../index.html#pristup">Pristup</a>
+        <a href="../index.html#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container container-narrow">
+        <a href="../index.html#usluge" class="back-link fade-up">&larr; Sve usluge</a>
+        <span class="section-eyebrow fade-up" style="color: #A68070;">Usluga</span>
+        <h1 class="fade-up">Izvještaji koji daju odgovor odmah</h1>
+        <p class="hero-lead fade-up">Jasna slika poslovanja u trenutku — bez čekanja na nekoga tko će ručno složiti tablicu.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Problem koji rješavamo</h2>
+        <p class="fade-up">Da bi se odgovorilo na jednostavno pitanje „kako smo prošli mjesec", netko sat vremena slaže tablice. Pravo pitanje se zaboravi prije nego stigne odgovor. Odluke se donose s zakašnjenjem ili na osnovu nepotpunih informacija.</p>
+        <p class="fade-up">Postojeći izvještaji nisu prilagođeni vašem timu — pretrpani su brojkama koje vam ne trebaju, a nedostaju one ključne. Različite uloge u firmi traže različite poglede, ali svi dobivaju isti, generički izvještaj.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Naš pristup</h2>
+        <p class="fade-up">Razgovaramo s vama i vašim timom — koja pitanja stvarno postavljate, koje su ključne metrike za vaše poslovanje, kada i kako trebate odgovore. Različite uloge — operativa, prodaja, vodstvo — trebaju različite poglede.</p>
+        <p class="fade-up">Gradimo dashboard rješenja po mjeri: vizualno, jasno, fokusirano na ono što vama treba. Real-time gdje je važno, dnevni snapshot gdje je dovoljno. Bez vizualnog kaosa, bez nepotrebnih brojki.</p>
+        <p class="fade-up">Implementiramo automatsko osvježavanje, alerts za odstupanja od norme, mogućnost drill-downa kad treba dublji uvid.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Što dobivate</h2>
+        <ul class="detail-list fade-up">
+          <li>Dashboarde prilagođene upravo vašim odlukama i ulogama u firmi</li>
+          <li>Real-time uvid u ključne metrike (KPI) vašeg poslovanja</li>
+          <li>Alerts kad metrike izađu iz norme — saznate prije nego što postane problem</li>
+          <li>Mogućnost samostalnog istraživanja podataka — bez čekanja na ručnu analizu</li>
+          <li>Vrijeme tima oslobođeno od pripreme rutinskih izvještaja</li>
+          <li>Sigurnost da svi gledaju iste, dosljedne brojke u svakom trenutku</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-cta-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Imate ovakav slučaj?</h2>
+        <p class="fade-up">Prvi razgovor je besplatan i bez obveze. Pogledajmo koja pitanja vaš tim svakodnevno postavlja i kako bismo na njih mogli odgovoriti odmah.</p>
+        <a href="../index.html#kontakt" class="btn btn-primary fade-up">Razgovarajmo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Dorit</span>
+      <span class="footer-copy">&copy; 2026 Dorit. Sva prava pridržana.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeItems = document.querySelectorAll('.fade-up');
+      fadeItems.forEach(function (item) {
+        var parent = item.parentElement;
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.classList.contains('fade-up');
+        });
+        var index = siblings.indexOf(item);
+        if (index > 0) item.style.transitionDelay = Math.min(index * 70, 350) + 'ms';
+      });
+
+      var ticking = false;
+      function reveal() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var threshold = window.innerHeight * 0.92;
+          var items = document.querySelectorAll('.fade-up');
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < threshold) el.classList.add('is-visible');
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', reveal, { passive: true });
+      window.addEventListener('resize', reveal, { passive: true });
+      window.addEventListener('load', reveal);
+      var safetyTicks = 0;
+      var safetyInterval = setInterval(function () {
+        reveal();
+        if (++safetyTicks > 20) clearInterval(safetyInterval);
+      }, 200);
+      reveal();
+    })();
+  </script>
+
+</body>
+</html>

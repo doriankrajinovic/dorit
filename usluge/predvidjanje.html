@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predviđanje potražnje i prodaje — Dorit</title>
+  <meta name="description" content="Modeli predviđanja prilagođeni vašim podacima i djelatnosti — manje viška, manje manjkova, više vremena za strateško planiranje.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('animate');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#top" class="logo">Dorit</a>
+      <nav class="site-nav">
+        <a href="../index.html#usluge">Usluge</a>
+        <a href="../index.html#pristup">Pristup</a>
+        <a href="../index.html#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container container-narrow">
+        <a href="../index.html#usluge" class="back-link fade-up">&larr; Sve usluge</a>
+        <span class="section-eyebrow fade-up" style="color: #9D6E89;">Usluga</span>
+        <h1 class="fade-up">Predviđanje potražnje i prodaje</h1>
+        <p class="hero-lead fade-up">Procjenjivanje budućnosti na temelju vaših podataka — ne intuicije, ne improvizacije.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Problem koji rješavamo</h2>
+        <p class="fade-up">Procjene potražnje radite „od oka" — naručujete previše ili premalo. Viškovi opterećuju zalihe i kapital, manjkovi propuštaju prodaju. Sezonske oscilacije, promocije i tržišne anomalije nije lako predvidjeti pa se planiranje pretvara u stalno gašenje požara.</p>
+        <p class="fade-up">Excel modeli ne uzimaju u obzir sve faktore koji utječu na buduću potražnju — vremenske prilike, promocije konkurencije, makroekonomske trendove. Ručno planiranje je sporije od tržišnih promjena.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Naš pristup</h2>
+        <p class="fade-up">Analiziramo vaše povijesne podatke o prodaji, sezonu, promotivne kampanje, vanjske faktore. Razumijevanje vaše djelatnosti je ključno za relevantnost modela — ne radi se o "AI magiji", nego o pažljivom radu s vašim stvarnim brojkama.</p>
+        <p class="fade-up">Razvijamo modele predviđanja prilagođene vašim obrascima — analitika vremenskih nizova, sezonska dekompozicija, integracija s promotivnim planovima. Modeli su transparentni: znate koja varijabla koliko utječe na rezultat.</p>
+        <p class="fade-up">Implementiramo praćenje točnosti. Model se prilagođava kako se prikupljaju novi podaci. Vidite gdje je promašio i zašto — to je dio kontinuiranog poboljšanja.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Što dobivate</h2>
+        <ul class="detail-list fade-up">
+          <li>Modele predviđanja prilagođene vašim podacima i kategorijama proizvoda</li>
+          <li>Procjene s kvantificiranom razinom pouzdanosti (raspon, ne samo jedna brojka)</li>
+          <li>Praćenje točnosti i kontinuirano poboljšanje modela</li>
+          <li>Manje viška na zalihama, manje propuštene prodaje zbog manjkova</li>
+          <li>Više vremena za strateško planiranje umjesto gašenja požara</li>
+          <li>Mogućnost simulacija — „što ako pokrenemo akciju", „što ako promijenimo cijenu"</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-cta-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Imate ovakav slučaj?</h2>
+        <p class="fade-up">Prvi razgovor je besplatan i bez obveze. Pogledajmo zajedno koje su točke u vašem planiranju najbolnije i gdje predviđanje može najviše donijeti.</p>
+        <a href="../index.html#kontakt" class="btn btn-primary fade-up">Razgovarajmo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Dorit</span>
+      <span class="footer-copy">&copy; 2026 Dorit. Sva prava pridržana.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeItems = document.querySelectorAll('.fade-up');
+      fadeItems.forEach(function (item) {
+        var parent = item.parentElement;
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.classList.contains('fade-up');
+        });
+        var index = siblings.indexOf(item);
+        if (index > 0) item.style.transitionDelay = Math.min(index * 70, 350) + 'ms';
+      });
+
+      var ticking = false;
+      function reveal() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var threshold = window.innerHeight * 0.92;
+          var items = document.querySelectorAll('.fade-up');
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < threshold) el.classList.add('is-visible');
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', reveal, { passive: true });
+      window.addEventListener('resize', reveal, { passive: true });
+      window.addEventListener('load', reveal);
+      var safetyTicks = 0;
+      var safetyInterval = setInterval(function () {
+        reveal();
+        if (++safetyTicks > 20) clearInterval(safetyInterval);
+      }, 200);
+      reveal();
+    })();
+  </script>
+
+</body>
+</html>

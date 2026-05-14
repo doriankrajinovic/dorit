@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pouzdani podaci za pouzdane odluke — Dorit</title>
+  <meta name="description" content="Jedan izvor istine kojem cijela firma vjeruje — izvještaji koji daju isti odgovor bez obzira tko ih pokreće.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('animate');
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html#top" class="logo">Dorit</a>
+      <nav class="site-nav">
+        <a href="../index.html#usluge">Usluge</a>
+        <a href="../index.html#pristup">Pristup</a>
+        <a href="../index.html#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="detail-hero">
+      <div class="container container-narrow">
+        <a href="../index.html#usluge" class="back-link fade-up">&larr; Sve usluge</a>
+        <span class="section-eyebrow fade-up" style="color: #7A9583;">Usluga</span>
+        <h1 class="fade-up">Pouzdani podaci za pouzdane odluke</h1>
+        <p class="hero-lead fade-up">Jedan izvor istine kojem cijela firma vjeruje — temelj na kojem se odluke donose mirno i brzo.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Problem koji rješavamo</h2>
+        <p class="fade-up">Brojke se ne slažu. Različiti izvještaji daju različite odgovore na isto pitanje. Sastanci troše vrijeme na raspravljanje koja je verzija točna umjesto na donošenje odluka. Povjerenje u podatke se gubi i s time povjerenje u odluke koje se na njima temelje.</p>
+        <p class="fade-up">Nitko nije siguran kojim podacima vjerovati, pa svatko priprema vlastite izvještaje s vlastitim filtrima i interpretacijama. Nedosljednost se širi. Strateške odluke se donose na temelju nepotpune ili nepouzdane slike.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Naš pristup</h2>
+        <p class="fade-up">Provjeravamo vaše podatke — gdje se ne slažu, gdje su pravila kvalitete narušena, gdje su procesi za unos nedosljedni, gdje su duplikati ili nekompletni zapisi. Profil kvalitete daje jasnu sliku stanja.</p>
+        <p class="fade-up">Definiramo pravila kvalitete s vašim timom — što je "ispravan zapis", kako se prepoznaje duplikat, kako se postupa s nepotpunim podacima, koja pravila vrijede za konverziju i validaciju. Pravila su poslovno-relevantna, ne tehnička.</p>
+        <p class="fade-up">Implementiramo automatizirano provjeravanje, čišćenje i ujednačavanje. Definira se "master" verzija svakog ključnog podatka — osoba, proizvoda, narudžbe. Različiti sustavi se sinkroniziraju prema toj verziji.</p>
+      </div>
+    </section>
+
+    <section class="section detail-section detail-section-alt">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Što dobivate</h2>
+        <ul class="detail-list fade-up">
+          <li>Jedan dosljedan izvor istine kroz cijelu firmu</li>
+          <li>Definirana, dokumentirana pravila kvalitete podataka</li>
+          <li>Automatizirano detektiranje i obradu anomalija i duplikata</li>
+          <li>Izvještaje koji daju isti odgovor bez obzira tko ih pokreće</li>
+          <li>Vraćeno povjerenje u podatke kao osnovu za poslovne odluke</li>
+          <li>Manje vremena potrošenog na raspravu „koja brojka je točna"</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail-cta-section">
+      <div class="container container-narrow">
+        <h2 class="fade-up">Imate ovakav slučaj?</h2>
+        <p class="fade-up">Prvi razgovor je besplatan i bez obveze. Pogledajmo zajedno gdje su vaši podaci "labavi" i što tu treba popraviti.</p>
+        <a href="../index.html#kontakt" class="btn btn-primary fade-up">Razgovarajmo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Dorit</span>
+      <span class="footer-copy">&copy; 2026 Dorit. Sva prava pridržana.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.querySelector('.site-header');
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeItems = document.querySelectorAll('.fade-up');
+      fadeItems.forEach(function (item) {
+        var parent = item.parentElement;
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.classList.contains('fade-up');
+        });
+        var index = siblings.indexOf(item);
+        if (index > 0) item.style.transitionDelay = Math.min(index * 70, 350) + 'ms';
+      });
+
+      var ticking = false;
+      function reveal() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var threshold = window.innerHeight * 0.92;
+          var items = document.querySelectorAll('.fade-up');
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.classList.contains('is-visible')) continue;
+            if (el.getBoundingClientRect().top < threshold) el.classList.add('is-visible');
+          }
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', reveal, { passive: true });
+      window.addEventListener('resize', reveal, { passive: true });
+      window.addEventListener('load', reveal);
+      var safetyTicks = 0;
+      var safetyInterval = setInterval(function () {
+        reveal();
+        if (++safetyTicks > 20) clearInterval(safetyInterval);
+      }, 200);
+      reveal();
+    })();
+  </script>
+
+</body>
+</html>

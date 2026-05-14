@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Editors
+*.swp
+.vscode/
+.idea/
+
+# Claude metadata
+.claude/
+
+# Source materials (not part of the website)
+Dorian_Krajinović_CV_2026.pdf
+Linkedin_desc.txt
